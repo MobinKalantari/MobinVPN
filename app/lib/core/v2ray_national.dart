@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 /// The independent feed of V2ray ملی servers. It is separate from the app
 /// update manifest (app_info.dart): updating server configs never changes
