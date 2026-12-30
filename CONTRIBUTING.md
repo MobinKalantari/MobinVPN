@@ -28,4 +28,5 @@ See `app/README.md` and `core/README.md` for build details.
 
 ## Contact
 
-Telegram: [@Mobin27](https://t.me/Mobin27)
+Open an issue or discussion on the official GitHub repository:
+https://github.com/MobinKalantari/MobinVPN

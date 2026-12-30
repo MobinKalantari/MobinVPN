@@ -51,7 +51,8 @@ std::optional<T> Field(const flutter::EncodableMap& map, const char* key) {
 }
 
 // Whether url is an http or https link, or the one Telegram Desktop link
-// the V2ray ملی page uses (tg://resolve?domain=Mobin27). Only these are
+// the V2ray ملی page uses (tg://resolve?domain=MobinMeliConfigBot).
+// Only these are
 // opened: the shell would also run a local program or open a network path.
 bool IsWebUrl(const std::string& url) {
   auto starts_with = [&url](const char* prefix) {
@@ -59,7 +60,7 @@ bool IsWebUrl(const std::string& url) {
     return url.size() > n && _strnicmp(url.c_str(), prefix, n) == 0;
   };
   return starts_with("http://") || starts_with("https://") ||
-         url == "tg://resolve?domain=Mobin27";
+         url == "tg://resolve?domain=MobinMeliConfigBot";
 }
 
 }  // namespace

@@ -4,14 +4,14 @@
 
 <img src="docs/images/logo.png" width="112" alt="MobinVPN">
 
-# MobinVPN · مبین وی‌پی‌ان
+# MobinVPN
 
-**مبین وی‌پی‌ان؛ تجربه‌ای متفاوت از اتصال، سرعت و پایداری.**
+**MobinVPN — تجربه‌ای متفاوت از اتصال، سرعت و پایداری.**
 
 [![Release](https://img.shields.io/github/v/release/MobinKalantari/MobinVPN?style=flat-square&label=Version)](https://github.com/MobinKalantari/MobinVPN/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/MobinKalantari/MobinVPN/total?style=flat-square&logo=github&label=Downloads)](https://github.com/MobinKalantari/MobinVPN/releases)
 [![License](https://img.shields.io/github/license/MobinKalantari/MobinVPN?style=flat-square&label=License)](LICENSE)
-[![Telegram](https://img.shields.io/badge/Contact-%40Mobin27-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/Mobin27)
+[![Telegram](https://img.shields.io/badge/Bot-%40MobinMeliConfigBot-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/MobinMeliConfigBot)
 
 </div>
 
@@ -19,7 +19,7 @@
 
 ## معرفی
 
-**MobinVPN (مبین وی‌پی‌ان)** یک کلاینت VPN رایگان و متن‌باز است؛ ساخته‌شده بر پایهٔ هستهٔ متن‌باز ArmanVPN/Firefox VPN (مجوز GPL-3.0) و بازطراحی‌شده با هویت، رابط کاربری، سیستم آپدیت و مخزن اختصاصی MobinVPN.
+**MobinVPN** یک کلاینت VPN رایگان و متن‌باز است؛ ساخته‌شده بر پایهٔ هستهٔ متن‌باز ArmanVPN/Firefox VPN (مجوز GPL-3.0) و بازطراحی‌شده با هویت، رابط کاربری، سیستم آپدیت و مخزن اختصاصی MobinVPN.
 
 این برنامه از حساب Firefox/Mozilla استفاده می‌کند و ترافیک را از سرورهای Mozilla (روی زیرساخت Fastly) با تونل‌های امن **HTTP/1.1، HTTP/2 و HTTP/3** عبور می‌دهد. برای **اندروید، ویندوز، لینوکس و مک**؛ رایگان و بدون تبلیغ.
 
@@ -48,11 +48,11 @@
 
 بخش **V2ray ملی** یک صفحهٔ مستقل و تبلیغاتی داخل برنامه است؛ مشابه صفحهٔ «درباره ما» و بدون موتور اتصال، سرور یا فید کانفیگ. در این صفحه لوگوی MobinVPN و هویت بصری برنامه نمایش داده می‌شود و متن زیر آمده است:
 
-> برای خرید کانفیگ اختصاصی، پرسرعت و پایدار در هر شرایطی، به آیدی زیر پیام دهید.
+> برای خرید کانفیگ ملی، پایدار و پرسرعت به ربات مجموعه پیام دهید:
 
-آیدی تلگرام: [@Mobin27](https://t.me/Mobin27)
+آیدی ربات: [@MobinMeliConfigBot](https://t.me/MobinMeliConfigBot)
 
-با کلیک روی آیدی یا دکمهٔ «ارتباط در تلگرام»، گفت‌وگوی تلگرام با `@Mobin27` باز می‌شود: در صورت نصب بودن تلگرام در اپلیکیشن تلگرام و در غیر این صورت در نسخهٔ وب.
+با کلیک روی آیدی یا دکمهٔ «ورود به ربات خرید کانفیگ»، لینک `https://t.me/MobinMeliConfigBot` باز می‌شود: در صورت نصب بودن تلگرام در اپلیکیشن تلگرام و در غیر این صورت در نسخهٔ وب.
 
 ## دانلود
 
@@ -123,5 +123,5 @@ cd app && flutter pub get && flutter analyze && flutter test
 
 ## ارتباط
 
-- شناسهٔ ارتباطی: [@Mobin27](https://t.me/Mobin27)
+- ربات فروش کانفیگ: [@MobinMeliConfigBot](https://t.me/MobinMeliConfigBot)
 - گیت‌هاب رسمی: https://github.com/MobinKalantari/MobinVPN

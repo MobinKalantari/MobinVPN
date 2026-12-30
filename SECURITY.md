@@ -2,9 +2,10 @@
 
 ## Reporting a vulnerability
 
-Please report security issues privately to [@Mobin27](https://t.me/Mobin27)
-instead of opening a public issue. Include the version, platform, clear steps,
-and any relevant logs. Do not include passwords, tokens, or account data.
+Please report security issues privately through GitHub's security advisories
+("Report a vulnerability" on the repository's Security tab) instead of opening
+a public issue. Include the version, platform, clear steps, and any relevant
+logs. Do not include passwords, tokens, or account data.
 
 ## Design notes
 

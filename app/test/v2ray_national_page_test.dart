@@ -4,7 +4,7 @@ import 'package:mobin_vpn/ui/v2ray_national_page.dart';
 
 void main() {
   for (final brightness in Brightness.values) {
-    testWidgets('V2ray ملی page shows brand, message and handle ($brightness)', (
+    testWidgets('V2ray ملی page shows brand, message and bot ($brightness)', (
       tester,
     ) async {
       await tester.pumpWidget(
@@ -16,17 +16,18 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('MobinVPN'), findsOneWidget);
-      expect(find.text('مبین وی‌پی‌ان'), findsOneWidget);
       expect(find.text('V2ray ملی'), findsOneWidget);
       expect(
         find.text(
-          'برای خرید کانفیگ اختصاصی، پرسرعت و پایدار در هر شرایطی، '
-          'به آیدی زیر پیام دهید.',
+          'برای خرید کانفیگ ملی، پایدار و پرسرعت به ربات مجموعه پیام دهید:',
         ),
         findsOneWidget,
       );
-      expect(find.text('@Mobin27'), findsOneWidget);
-      expect(find.text('ارتباط در تلگرام'), findsOneWidget);
+      expect(find.text('@MobinMeliConfigBot'), findsOneWidget);
+      expect(find.text('ورود به ربات خرید کانفیگ'), findsOneWidget);
+      // The old personal handle and the Persian brand name must be gone.
+      expect(find.textContaining('Mobin27'), findsNothing);
+      expect(find.textContaining('مبین'), findsNothing);
       // No server list, feed, or VPN controls on this promotional page.
       expect(find.byType(ListTile), findsNothing);
       expect(find.text('اتصال'), findsNothing);
@@ -43,7 +44,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    expect(find.text('@Mobin27'), findsOneWidget);
-    expect(find.text('ارتباط در تلگرام'), findsOneWidget);
+    expect(find.text('@MobinMeliConfigBot'), findsOneWidget);
+    expect(find.text('ورود به ربات خرید کانفیگ'), findsOneWidget);
   });
 }

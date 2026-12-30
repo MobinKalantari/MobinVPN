@@ -5,19 +5,22 @@ import 'package:material_ui/material_ui.dart';
 import '../platform.dart';
 import 'widgets.dart';
 
-/// The Telegram handle for buying a dedicated V2Ray config.
-const v2rayNationalContact = '@Mobin27';
+/// The Telegram bot that sells dedicated V2ray national configs.
+const v2rayNationalContact = '@MobinMeliConfigBot';
 
 /// The Telegram chat opened from this page.
-const v2rayNationalTelegramUrl = 'https://t.me/Mobin27';
+const v2rayNationalTelegramUrl = 'https://t.me/MobinMeliConfigBot';
 
 /// The main message of the page.
 const v2rayNationalMessage =
-    'برای خرید کانفیگ اختصاصی، پرسرعت و پایدار در هر شرایطی، به آیدی زیر پیام دهید.';
+    'برای خرید کانفیگ ملی، پایدار و پرسرعت به ربات مجموعه پیام دهید:';
+
+/// The button that opens the bot.
+const v2rayNationalButton = 'ورود به ربات خرید کانفیگ';
 
 /// The V2ray ملی page: a standalone promotional page, like About. It shows
-/// the MobinVPN logo and identity, the purchase message, and the clickable
-/// Telegram handle. It is not a VPN engine and has no server list or config.
+/// the MobinVPN logo and name, the sales message, and the clickable Telegram
+/// bot handle. It is not a VPN engine and has no server list or config.
 class V2rayNationalPage extends StatelessWidget {
   const V2rayNationalPage({super.key});
 
@@ -27,7 +30,7 @@ class V2rayNationalPage extends StatelessWidget {
     // the Telegram app when installed, else the browser.
     if (Platform.isWindows) {
       try {
-        await openUrl('tg://resolve?domain=Mobin27');
+        await openUrl('tg://resolve?domain=MobinMeliConfigBot');
         return;
       } on Object {
         // Fall through to the web link.
@@ -60,8 +63,8 @@ class V2rayNationalPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    const AppLogo(size: 96),
-                    const SizedBox(height: 14),
+                    const AppLogo(size: 104),
+                    const SizedBox(height: 16),
                     Text(
                       'MobinVPN',
                       textDirection: TextDirection.ltr,
@@ -70,15 +73,7 @@ class V2rayNationalPage extends StatelessWidget {
                         letterSpacing: 0.4,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'مبین وی‌پی‌ان',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: scheme.onSurfaceVariant,
-                      ),
-                    ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 16),
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 14,
@@ -119,8 +114,8 @@ class V2rayNationalPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 18),
-                    // The handle itself: prominent, readable in both themes,
-                    // and opens the Telegram chat when tapped.
+                    // The bot handle itself: prominent, readable in both
+                    // themes, and opens the Telegram chat when tapped.
                     Semantics(
                       button: true,
                       label: 'تلگرام $v2rayNationalContact',
@@ -139,7 +134,7 @@ class V2rayNationalPage extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
-                                  Icons.send_rounded,
+                                  Icons.smart_toy_rounded,
                                   size: 20,
                                   color: scheme.onPrimary,
                                 ),
@@ -150,7 +145,7 @@ class V2rayNationalPage extends StatelessWidget {
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     color: scheme.onPrimary,
                                     fontWeight: FontWeight.w800,
-                                    letterSpacing: 0.4,
+                                    letterSpacing: 0.2,
                                   ),
                                 ),
                               ],
@@ -165,7 +160,7 @@ class V2rayNationalPage extends StatelessWidget {
                       child: OutlinedButton.icon(
                         onPressed: () => _openTelegram(context),
                         icon: const Icon(Icons.forum_rounded, size: 20),
-                        label: const Text('ارتباط در تلگرام'),
+                        label: const Text(v2rayNationalButton),
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           textStyle: theme.textTheme.titleSmall?.copyWith(
@@ -176,7 +171,7 @@ class V2rayNationalPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 14),
                     Text(
-                      'برای اطمینان از اصالت آیدی، فقط با $v2rayNationalContact در ارتباط باشید.',
+                      'ربات رسمی فروش کانفیگ MobinVPN',
                       textAlign: TextAlign.center,
                       style: muted,
                     ),
