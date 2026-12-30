@@ -52,7 +52,9 @@ class _V2rayNationalPageState extends State<V2rayNationalPage> {
     });
     try {
       final feed = await fetchV2rayNationalFeed();
-      if (!mounted) return;
+      if (!mounted) {
+        return;
+      }
       setState(() {
         _feed = feed;
         _loading = false;
@@ -65,9 +67,13 @@ class _V2rayNationalPageState extends State<V2rayNationalPage> {
           _stopTimers();
         }
       });
-      if (feed.servers.isNotEmpty) unawaited(_pingAll());
+      if (feed.servers.isNotEmpty) {
+        unawaited(_pingAll());
+      }
     } on Object catch (e) {
-      if (!mounted) return;
+      if (!mounted) {
+        return;
+      }
       setState(() {
         _loading = false;
         _error = _describe(e);
@@ -79,7 +85,9 @@ class _V2rayNationalPageState extends State<V2rayNationalPage> {
     if (e is SocketException || e is TimeoutException || e is TlsException) {
       return 'اتصال به منبع کانفیگ برقرار نشد. اینترنت را بررسی کنید.';
     }
-    if (e is FormatException) return e.message;
+    if (e is FormatException) {
+      return e.message.toString();
+    }
     if (e is HttpException) {
       return 'منبع کانفیگ پاسخ درست نداد (${e.message}).';
     }
@@ -88,14 +96,20 @@ class _V2rayNationalPageState extends State<V2rayNationalPage> {
 
   Future<void> _pingAll() async {
     final feed = _feed;
-    if (feed == null || _testing) return;
+    if (feed == null || _testing) {
+      return;
+    }
     setState(() => _testing = true);
     for (var i = 0; i < feed.servers.length; i++) {
       final ms = await pingV2rayServer(feed.servers[i]);
-      if (!mounted) return;
+      if (!mounted) {
+        return;
+      }
       setState(() => _latency[i] = ms);
     }
-    if (mounted) setState(() => _testing = false);
+    if (mounted) {
+      setState(() => _testing = false);
+    }
   }
 
   void _stopTimers() {
@@ -108,7 +122,9 @@ class _V2rayNationalPageState extends State<V2rayNationalPage> {
   void _startTimers() {
     _stopTimers();
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted) setState(() {});
+      if (mounted) {
+        setState(() {});
+      }
     });
     _recover = Timer.periodic(const Duration(seconds: 20), (_) {
       unawaited(_recoverOnce());
@@ -118,9 +134,13 @@ class _V2rayNationalPageState extends State<V2rayNationalPage> {
   Future<void> _recoverOnce() async {
     final feed = _feed;
     final current = _selected;
-    if (!_active || feed == null || current == null) return;
+    if (!_active || feed == null || current == null) {
+      return;
+    }
     final ms = await pingV2rayServer(feed.servers[current]);
-    if (!mounted) return;
+    if (!mounted) {
+      return;
+    }
     if (ms != null) {
       setState(() => _latency[current] = ms);
       return;
@@ -130,7 +150,9 @@ class _V2rayNationalPageState extends State<V2rayNationalPage> {
     for (var step = 1; step < feed.servers.length; step++) {
       final next = (current + step) % feed.servers.length;
       final nextMs = await pingV2rayServer(feed.servers[next]);
-      if (!mounted) return;
+      if (!mounted) {
+        return;
+      }
       if (nextMs != null) {
         setState(() {
           _selected = next;
@@ -141,7 +163,9 @@ class _V2rayNationalPageState extends State<V2rayNationalPage> {
         return;
       }
     }
-    if (!mounted) return;
+    if (!mounted) {
+      return;
+    }
     setState(() {
       _active = false;
       _status = 'سرور پاسخ نداد؛ اتصال متوقف شد';
@@ -151,13 +175,17 @@ class _V2rayNationalPageState extends State<V2rayNationalPage> {
 
   Future<void> _connect(int index) async {
     final feed = _feed;
-    if (feed == null) return;
+    if (feed == null) {
+      return;
+    }
     setState(() {
       _selected = index;
       _status = 'در حال بررسی سرور…';
     });
     final ms = await pingV2rayServer(feed.servers[index]);
-    if (!mounted) return;
+    if (!mounted) {
+      return;
+    }
     setState(() {
       _latency[index] = ms;
       if (ms == null) {
@@ -170,7 +198,9 @@ class _V2rayNationalPageState extends State<V2rayNationalPage> {
         _status = 'متصل (بررسی‌شده)';
       }
     });
-    if (_active) _startTimers();
+    if (_active) {
+      _startTimers();
+    }
   }
 
   void _disconnect() {
@@ -189,9 +219,13 @@ class _V2rayNationalPageState extends State<V2rayNationalPage> {
   }
 
   String _latencyText(int index) {
-    if (_testing && !_latency.containsKey(index)) return '…';
+    if (_testing && !_latency.containsKey(index)) {
+      return '…';
+    }
     final ms = _latency[index];
-    if (ms == null) return 'بی‌پاسخ';
+    if (ms == null) {
+      return 'بی‌پاسخ';
+    }
     return '$ms میلی‌ثانیه';
   }
 
@@ -217,7 +251,10 @@ class _V2rayNationalPageState extends State<V2rayNationalPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(v2rayNationalDescription, style: theme.textTheme.bodyMedium),
+                Text(
+                  v2rayNationalDescription,
+                  style: theme.textTheme.bodyMedium,
+                ),
                 const SizedBox(height: 8),
                 Text('ارتباط: $v2rayNationalContact', style: muted),
               ],
@@ -301,14 +338,20 @@ class _V2rayNationalPageState extends State<V2rayNationalPage> {
                       child: _active
                           ? OutlinedButton.icon(
                               onPressed: _disconnect,
-                              icon: const Icon(Icons.power_settings_new_rounded, size: 18),
+                              icon: const Icon(
+                                Icons.power_settings_new_rounded,
+                                size: 18,
+                              ),
                               label: const Text('قطع اتصال'),
                             )
                           : FilledButton.icon(
                               onPressed: _selected == null
                                   ? null
                                   : () => _connect(_selected!),
-                              icon: const Icon(Icons.power_settings_new_rounded, size: 18),
+                              icon: const Icon(
+                                Icons.power_settings_new_rounded,
+                                size: 18,
+                              ),
                               label: const Text('اتصال'),
                             ),
                     ),

@@ -34,22 +34,29 @@ class V2rayNationalServer {
 
   /// Parses and validates one entry; null when it is not valid.
   static V2rayNationalServer? fromJson(Object? value) {
-    if (value is! Map<String, Object?>) return null;
+    if (value is! Map<String, Object?>) {
+      return null;
+    }
     final address = value['address'];
     final port = value['port'];
-    if (address is! String) return null;
+    if (address is! String) {
+      return null;
+    }
     final trimmed = address.trim();
     if (trimmed.isEmpty ||
         !RegExp(r'^[A-Za-z0-9._:-]+$').hasMatch(trimmed)) {
       return null;
     }
-    if (port is! int || port < 1 || port > 65535) return null;
+    if (port is! int || port < 1 || port > 65535) {
+      return null;
+    }
     final name = value['name'];
+    final note = value['note'];
     return V2rayNationalServer(
       name: name is String && name.trim().isNotEmpty ? name.trim() : trimmed,
       address: trimmed,
       port: port,
-      note: value['note'] is String ? (value['note']! as String).trim() : '',
+      note: note is String ? note.trim() : '',
     );
   }
 }
@@ -78,8 +85,8 @@ Future<V2rayNationalFeed> fetchV2rayNationalFeed({
 }) async {
   final target = url ?? v2rayNationalFeedUrl;
   final uri = Uri.tryParse(target);
-  final loopback = uri != null &&
-      (uri.host == 'localhost' || uri.host == '127.0.0.1');
+  final loopback =
+      uri != null && (uri.host == 'localhost' || uri.host == '127.0.0.1');
   if (uri == null ||
       uri.host.isEmpty ||
       !(uri.scheme == 'https' || (uri.scheme == 'http' && loopback))) {
@@ -112,16 +119,19 @@ Future<V2rayNationalFeed> fetchV2rayNationalFeed({
     if (rawList is List) {
       for (final item in rawList) {
         final server = V2rayNationalServer.fromJson(item);
-        if (server != null) servers.add(server);
+        if (server != null) {
+          servers.add(server);
+        }
       }
     }
+    final updated = json['updated'];
+    final contact = json['contact'];
+    final notice = json['notice'];
     return V2rayNationalFeed(
       servers: List.unmodifiable(servers),
-      updated: json['updated'] is String ? json['updated']! as String : '',
-      contact: json['contact'] is String
-          ? json['contact']! as String
-          : v2rayNationalContact,
-      notice: json['notice'] is String ? json['notice']! as String : '',
+      updated: updated is String ? updated : '',
+      contact: contact is String ? contact : v2rayNationalContact,
+      notice: notice is String ? notice : '',
     );
   } finally {
     client.close(force: true);
@@ -140,7 +150,11 @@ Future<int?> pingV2rayServer(
   final watch = Stopwatch()..start();
   Socket? socket;
   try {
-    socket = await Socket.connect(server.address, server.port, timeout: timeout);
+    socket = await Socket.connect(
+      server.address,
+      server.port,
+      timeout: timeout,
+    );
     watch.stop();
     return watch.elapsedMilliseconds;
   } on Object {
