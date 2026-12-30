@@ -1,0 +1,49 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mobin_vpn/ui/v2ray_national_page.dart';
+
+void main() {
+  for (final brightness in Brightness.values) {
+    testWidgets('V2ray ملی page shows brand, message and handle ($brightness)', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(brightness: brightness),
+          home: const Scaffold(body: V2rayNationalPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('MobinVPN'), findsOneWidget);
+      expect(find.text('مبین وی‌پی‌ان'), findsOneWidget);
+      expect(find.text('V2ray ملی'), findsOneWidget);
+      expect(
+        find.text(
+          'برای خرید کانفیگ اختصاصی، پرسرعت و پایدار در هر شرایطی، '
+          'به آیدی زیر پیام دهید.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('@Mobin27'), findsOneWidget);
+      expect(find.text('ارتباط در تلگرام'), findsOneWidget);
+      // No server list, feed, or VPN controls on this promotional page.
+      expect(find.byType(ListTile), findsNothing);
+      expect(find.text('اتصال'), findsNothing);
+      expect(find.text('قطع اتصال'), findsNothing);
+    });
+  }
+
+  testWidgets('V2ray ملی page fits a narrow phone screen', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      const MaterialApp(home: Scaffold(body: V2rayNationalPage())),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('@Mobin27'), findsOneWidget);
+    expect(find.text('ارتباط در تلگرام'), findsOneWidget);
+  });
+}

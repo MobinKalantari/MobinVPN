@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please report security issues privately to [@MobinKalantari](https://t.me/MobinKalantari)
+Please report security issues privately to [@Mobin27](https://t.me/Mobin27)
 instead of opening a public issue. Include the version, platform, clear steps,
 and any relevant logs. Do not include passwords, tokens, or account data.
 
@@ -12,8 +12,8 @@ and any relevant logs. Do not include passwords, tokens, or account data.
   token.
 - App updates are validated (version manifest + SHA-256 + signature where a
   signing key is configured).
-- The V2ray ملی server feed is fetched over HTTPS, size-limited, and every
-  entry is validated before use.
+- The V2ray ملی page is informational only: it opens the official Telegram
+  link and has no server list, config feed, or network requests of its own.
 - No secrets, signing keys, or account tokens are shipped in the source tree.
 
 ## Supported versions

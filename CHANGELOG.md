@@ -18,16 +18,17 @@ First MobinVPN-branded release, derived from the open-source ArmanVPN client
 - Signing environment variable standardized to `MOBIN_VPN_SIGNING_KEY`.
 
 ### Added
-- **V2ray ملی** section in the app: server list from an independent feed,
-  real TCP latency test, session timer, automatic reconnect/switch, and a
-  refresh-config action.
-- Independent server-config feed (`.github/v2ray-national/servers.json`) and a
-  separate CI workflow (`.github/workflows/server-config.yml`), fully separate
-  from the app build/release workflow.
+- **V2ray ملی** page: a standalone promotional page (like About) with the
+  MobinVPN logo, brand, purchase message, a clickable `@Mobin27` handle, and an
+  «ارتباط در تلگرام» button that opens `https://t.me/Mobin27` (Telegram app if
+  installed, else the web page). It has no VPN engine, server list, or config
+  feed.
 - New documentation: `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`,
   `SECURITY.md`, and `NOTICE` attribution.
 
+### Removed
+- The earlier V2ray ملی server-feed module, feed files, and separate
+  server-config workflow, because the section is promotional only.
+
 ### Notes
-- The V2ray ملی section ships the **UI and independent config update** only.
-  A real V2ray tunnel engine is not included in this release yet.
 - Builds (APK/EXE/installer) are produced by GitHub Actions, not locally.

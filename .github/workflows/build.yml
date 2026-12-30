@@ -165,6 +165,21 @@ jobs:
           New-Item -ItemType Directory out | Out-Null
           Move-Item "dist/MobinVPN-$v-Windows-x64.zip" out/MobinVPN-Windows-x64.zip
           Move-Item "dist/MobinVPN-$v-Windows-Setup-x64.exe" out/MobinVPN-Windows-Setup-x64.exe
+      # Install the installer silently into a temporary folder, check that the
+      # app and its core are there, then uninstall it.
+      - name: Installer smoke test
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'MobinVPN-install-test'
+          $setup = Join-Path $PWD 'out/MobinVPN-Windows-Setup-x64.exe'
+          Start-Process -FilePath $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=$dir" -Wait
+          if (-not (Test-Path (Join-Path $dir 'mobin-vpn.exe'))) { throw 'mobin-vpn.exe was not installed' }
+          if (-not (Test-Path (Join-Path $dir 'core/mobin-vpn-core.exe'))) { throw 'the core was not installed' }
+          $uninstall = Get-ChildItem $dir -Filter 'unins*.exe' | Select-Object -First 1
+          if (-not $uninstall) { throw 'the uninstaller was not installed' }
+          Start-Process -FilePath $uninstall.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+          if (Test-Path (Join-Path $dir 'mobin-vpn.exe')) { throw 'the uninstaller left mobin-vpn.exe behind' }
+          Write-Host 'installer install and uninstall passed'
       - uses: actions/upload-artifact@v7
         with:
           name: windows

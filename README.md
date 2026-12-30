@@ -11,7 +11,7 @@
 [![Release](https://img.shields.io/github/v/release/MobinKalantari/MobinVPN?style=flat-square&label=Version)](https://github.com/MobinKalantari/MobinVPN/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/MobinKalantari/MobinVPN/total?style=flat-square&logo=github&label=Downloads)](https://github.com/MobinKalantari/MobinVPN/releases)
 [![License](https://img.shields.io/github/license/MobinKalantari/MobinVPN?style=flat-square&label=License)](LICENSE)
-[![Telegram](https://img.shields.io/badge/Contact-%40MobinKalantari-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/MobinKalantari)
+[![Telegram](https://img.shields.io/badge/Contact-%40Mobin27-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/Mobin27)
 
 </div>
 
@@ -46,21 +46,13 @@
 
 ## بخش V2ray ملی
 
-**V2ray ملی؛ راهکاری برای تجربه اتصال سریع‌تر و پایدارتر به اینترنت، با تمرکز بر بهینه‌سازی ارتباط و حفظ اتصال در شرایط اختلال شبکه. عملکرد این سرویس به زیرساخت و دسترسی مسیرهای ارتباطی بستگی دارد.**
+بخش **V2ray ملی** یک صفحهٔ مستقل و تبلیغاتی داخل برنامه است؛ مشابه صفحهٔ «درباره ما» و بدون موتور اتصال، سرور یا فید کانفیگ. در این صفحه لوگوی MobinVPN و هویت بصری برنامه نمایش داده می‌شود و متن زیر آمده است:
 
-در این نسخه، بخش **V2ray ملی** شامل موارد زیر است:
+> برای خرید کانفیگ اختصاصی، پرسرعت و پایدار در هر شرایطی، به آیدی زیر پیام دهید.
 
-- نمایش سرورها از یک فایل کانفیگ مستقل
-- دریافت و به‌روزرسانی مستقل کانفیگ‌ها (جدا از آپدیت برنامه)
-- نمایش وضعیت، سرور انتخاب‌شده و زمان اتصال
-- اندازه‌گیری تأخیر واقعی (بررسی TCP)
-- تلاش خودکار برای حفظ/بازیابی اتصال و جابه‌جایی به سرور دیگر
+آیدی تلگرام: [@Mobin27](https://t.me/Mobin27)
 
-> **صادقانه:** این نسخه فقط **رابط کاربری و سیستم به‌روزرسانی مستقل کانفیگ** بخش V2ray ملی را دارد. موتور تونل واقعی V2ray (پروتکل vless/vmess/xray) هنوز پیاده‌سازی نشده است؛ بنابراین «اتصال» در این بخش فعلاً به‌معنای بررسی دسترسی و انتخاب سرور است و ترافیک از تونل عبور نمی‌کند. عملکرد در زمان قطع کامل اینترنت بین‌الملل فقط با زیرساخت مناسب و تأیید عملی قابل ارائه است.
-
-فایل کانفیگ و قالب آن: [`.github/v2ray-national/README.md`](.github/v2ray-national/README.md)
-
-ارتباط: [@MobinKalantari](https://t.me/MobinKalantari)
+با کلیک روی آیدی یا دکمهٔ «ارتباط در تلگرام»، گفت‌وگوی تلگرام با `@Mobin27` باز می‌شود: در صورت نصب بودن تلگرام در اپلیکیشن تلگرام و در غیر این صورت در نسخهٔ وب.
 
 ## دانلود
 
@@ -89,10 +81,15 @@
 
 ## راهنمای به‌روزرسانی
 
-MobinVPN **دو سیستم آپدیت کاملاً مستقل** دارد:
+MobinVPN یک سیستم به‌روزرسانی مستقل دارد که فقط به GitHub Releases و مانیفست اختصاصی مخزن MobinVPN وابسته است:
 
-1. **آپدیت برنامه:** مرجع آن GitHub Releases مخزن MobinVPN است. نسخهٔ برنامه با مانیفست و امضای SHA-256 بررسی می‌شود و فایل خراب پذیرفته نمی‌شود. اگر نصب ناموفق باشد، برنامه به نسخهٔ سالم قبلی برمی‌گردد.
-2. **آپدیت سرورها (V2ray ملی):** از فایل مستقل `.github/v2ray-national/servers.json` خوانده می‌شود و هیچ تغییری در نام، لوگو، رابط کاربری، تنظیمات یا نسخهٔ برنامه ایجاد نمی‌کند. گردش‌کار جداگانه: `.github/workflows/server-config.yml`.
+- نسخهٔ فعلی برنامه با آخرین نسخهٔ منتشرشده مقایسه می‌شود.
+- شمارهٔ نسخه و توضیحات تغییرات نسخهٔ جدید نمایش داده می‌شود.
+- لینک دانلود معتبر برای همان سیستم‌عامل ارائه می‌شود.
+- فایل دانلودی با مانیفست، SHA-256 و امضای دیجیتال (در صورت تنظیم کلید امضا) بررسی می‌شود و فایل خراب یا دست‌کاری‌شده پذیرفته نمی‌شود.
+- اگر نصب ناموفق باشد، برنامه به نسخهٔ سالم قبلی برمی‌گردد.
+
+این سیستم کاملاً مستقل است؛ هیچ داده‌ای از سرورها، کانفیگ‌ها یا صفحهٔ V2ray ملی روی نسخه، برند یا رابط کاربری برنامه اثر ندارد.
 
 ## راهنمای توسعه
 
@@ -126,5 +123,5 @@ cd app && flutter pub get && flutter analyze && flutter test
 
 ## ارتباط
 
-- شناسهٔ ارتباطی: [@MobinKalantari](https://t.me/MobinKalantari)
+- شناسهٔ ارتباطی: [@Mobin27](https://t.me/Mobin27)
 - گیت‌هاب رسمی: https://github.com/MobinKalantari/MobinVPN

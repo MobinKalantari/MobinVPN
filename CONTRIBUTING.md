@@ -7,7 +7,6 @@ project.
 
 - Report bugs and connection problems with clear steps and logs (Settings → Logs).
 - Improve translations in `app/lib/l10n/`.
-- Improve the V2ray ملی server feed format and documentation.
 - Build and test releases through GitHub Actions.
 
 ## Development
@@ -29,4 +28,4 @@ See `app/README.md` and `core/README.md` for build details.
 
 ## Contact
 
-Telegram: [@MobinKalantari](https://t.me/MobinKalantari)
+Telegram: [@Mobin27](https://t.me/Mobin27)
