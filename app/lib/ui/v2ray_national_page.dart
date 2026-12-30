@@ -32,6 +32,7 @@ class V2rayNationalPage extends StatelessWidget {
       } on Object {
         // Fall through to the web link.
       }
+      if (!context.mounted) return;
     }
     await openLink(context, v2rayNationalTelegramUrl);
   }
