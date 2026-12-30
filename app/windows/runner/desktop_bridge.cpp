@@ -122,7 +122,7 @@ void DesktopBridge::HandleCall(
       return;
     }
     if (!IsWebUrl(*url)) {
-      result->Error("bad_url", "only http and https links are opened");
+      result->Error("bad_url", "only http, https and the Telegram link are opened");
       return;
     }
     if (!OpenUrl(Wide(*url))) {

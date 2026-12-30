@@ -120,5 +120,21 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
+        <!-- Links opened by the app: the web pages (About) and the Telegram
+             chat on the V2ray ملی page. Android 11 and later hide the apps
+             that handle these unless the app declares them here, which would
+             make openUrl think there is no browser or Telegram. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="http" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="tg" />
+        </intent>
     </queries>
 </manifest>
