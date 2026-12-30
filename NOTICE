@@ -1,0 +1,23 @@
+MobinVPN
+Copyright (C) 2026 MobinKalantari
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See the LICENSE file.
+
+This project is a modified version of the open-source "ArmanVPN" client
+(previously "Firefox VPN"), licensed under the GNU General Public License
+v3.0. In accordance with GPL-3.0 section 5, the modified version is marked as
+changed and the modifications are dated:
+
+  Modified: 2026-12-30 — rebranded to MobinVPN; new visual identity, an
+  independent V2ray ملی section, and a separate server-config update channel.
+
+The original project's license and attribution are preserved.
+
+This app is an independent, unofficial client. It is not a Mozilla product.
+Mozilla did not make it, does not own, sponsor, or endorse it, and has no part
+in its development or support. "Firefox" and Mozilla are trademarks of the
+Mozilla Foundation. Users sign in with their own Mozilla account, whose terms,
+data limit, and availability are set by Mozilla.

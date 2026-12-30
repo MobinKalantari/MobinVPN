@@ -1,0 +1,61 @@
+# Independent V2ray ملی server-config pipeline. Separate from the app build
+# and release workflow (build.yml): updating server configs never rebuilds or
+# re-releases the app, and the app update never touches the server feed.
+#
+# Push / pull request: validate the feed format.
+# Run workflow: also publish the validated feed as a lightweight release
+# asset under a dedicated "server-config" tag, so server updates have their
+# own version trail independent from app releases.
+name: V2ray National Server Config
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/v2ray-national/servers.json'
+      - '.github/workflows/server-config.yml'
+  pull_request:
+    paths:
+      - '.github/v2ray-national/servers.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate the server feed
+        run: |
+          f=.github/v2ray-national/servers.json
+          jq -e 'type == "object"
+            and (.servers | type == "array")
+            and all(.servers[]; type == "object"
+              and (.name | type == "string")
+              and (.address | type == "string" and test("^[A-Za-z0-9._:-]+$"))
+              and (.port | type == "number" and . >= 1 and . <= 65535))' "$f" >/dev/null || {
+            echo "::error::servers.json is not valid. See .github/v2ray-national/README.md for the format."
+            exit 1
+          }
+          size="$(wc -c < "$f")"
+          if [ "$size" -gt 262144 ]; then
+            echo "::error::servers.json is larger than 256 KB ($size bytes)"
+            exit 1
+          fi
+          echo "servers.json is valid ($size bytes)"
+      - name: Publish feed as its own release
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="server-config"
+          notes="V2ray ملی server config feed (independent from app releases). Contact: @MobinKalantari."
+          gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create "$tag" .github/v2ray-national/servers.json \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "V2ray National server config" \
+            --notes "$notes" \
+            --prerelease
