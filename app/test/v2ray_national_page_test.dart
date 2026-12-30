@@ -35,16 +35,20 @@ void main() {
     });
   }
 
-  testWidgets('V2ray ملی page fits a narrow phone screen', (tester) async {
-    tester.view.physicalSize = const Size(360, 640);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: V2rayNationalPage())),
-    );
-    await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
-    expect(find.text('@MobinMeliConfigBot'), findsOneWidget);
-    expect(find.text('ورود به ربات خرید کانفیگ'), findsOneWidget);
-  });
+  for (final size in const [Size(320, 568), Size(360, 640), Size(480, 800)]) {
+    testWidgets('V2ray ملی page fits a narrow phone screen ($size)', (
+      tester,
+    ) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        const MaterialApp(home: Scaffold(body: V2rayNationalPage())),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('@MobinMeliConfigBot'), findsOneWidget);
+      expect(find.text('ورود به ربات خرید کانفیگ'), findsOneWidget);
+    });
+  }
 }

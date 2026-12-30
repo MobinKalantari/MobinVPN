@@ -130,18 +130,21 @@ class V2rayNationalPage extends StatelessWidget {
                               horizontal: 22,
                               vertical: 12,
                             ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
+                            child: Wrap(
+                              alignment: WrapAlignment.center,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              spacing: 10,
+                              runSpacing: 4,
                               children: [
                                 Icon(
                                   Icons.smart_toy_rounded,
                                   size: 20,
                                   color: scheme.onPrimary,
                                 ),
-                                const SizedBox(width: 10),
                                 Text(
                                   v2rayNationalContact,
                                   textDirection: TextDirection.ltr,
+                                  textAlign: TextAlign.center,
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     color: scheme.onPrimary,
                                     fontWeight: FontWeight.w800,
